@@ -1,24 +1,30 @@
-MIT + NO CLAUDE License (MITNC-1.0)
-SPDX-License-Identifier: LicenseRef-MITNC-1.0
+dsh-wechat Noncommercial License with No Claude 1.0
+SPDX-License-Identifier: LicenseRef-dsh-wechat-Noncommercial-NoClaude-1.0
 
 Copyright (c) 2026 zgat
 
-Permission is hereby granted, free of charge, to any person or entity —
-EXCEPT any Excluded Party defined below — obtaining a copy of this
-software, source code, research, prose, documentation, benchmarks,
-datasets, weights, configurations, and associated files (the "Work"),
-to deal in the Work without restriction, including without limitation
-the rights to use, copy, modify, merge, publish, distribute, sublicense,
-and/or sell copies of the Work, and to permit persons to whom the Work
-is furnished to do so, subject to the following conditions:
+This license covers the original code, documentation, configuration
+and other original project files of dsh-wechat (the "Work"). It does
+not change third-party licenses, rights granted under earlier licenses
+or uses allowed by law without permission.
 
-1. NOTICE AND FLOW-DOWN.
-   The above copyright notice, this permission notice, and Section 2
-   (NO CLAUDE EXCLUSION) shall be included in all copies or substantial
-   portions of the Work. Any redistribution, sublicense, or derivative
-   work (including trained weights, datasets, or benchmarks derived from
-   the Work) must remain subject to Section 2. Any purported license or
-   sublicense to an Excluded Party is void.
+1. NONCOMMERCIAL USE ONLY.
+   Subject to this license, anyone other than an Excluded Party under
+   Section 2 may use, copy, modify, merge, publish, distribute and
+   sublicense the Work free of charge for noncommercial purposes only.
+
+   Commercial use requires separate prior written permission from the
+   copyright holder. This includes sale, paid redistribution, use in a
+   commercial product or service, and internal use directed toward
+   commercial advantage or monetary compensation.
+
+   Include the copyright notice and this complete license with all
+   copies or substantial portions of the Work. Both Sections 1 and 2
+   apply to redistributions, sublicenses and derivatives, including
+   datasets, trained weights and benchmarks derived from the Work.
+   No sublicense may grant commercial rights or rights to an Excluded
+   Party. Independent users' choice of tools under Section 2(c) remains
+   subject to this noncommercial condition.
 
 2. NO CLAUDE EXCLUSION AND RESERVATION OF RIGHTS.
    This Section 2 is a limitation on the scope of the license grant and

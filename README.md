@@ -2,7 +2,7 @@
 
 > 把 [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness)（DSH）接进微信：扫码绑定一次，之后在微信里派活、收结果、答审批。宿主侧 cordis 插件，零运行时依赖。
 
-[![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](LICENSE)
+[![License: Noncommercial + No Claude](https://img.shields.io/badge/License-Noncommercial_%2B_No_Claude-red.svg)](LICENSE)
 ![Node](https://img.shields.io/badge/node-%3E%3D20-brightgreen)
 ![DSH](https://img.shields.io/badge/DSH-0.2.0--rc.2-blueviolet)
 [![topic: dsh-plugin](https://img.shields.io/badge/topic-dsh--plugin-1f6feb)](https://github.com/topics/dsh-plugin)
@@ -305,6 +305,6 @@ macOS 已实测（DSH 0.2.0-rc.2 与 0.2.1-rc.2 桌面端，微信收发闭环�
 
 ## 许可
 
-本项目的原创代码和文档采用 [MIT + No Claude 1.0](LICENSE)。除 Anthropic、其关联方及条款列明的其他主体外，使用者可在遵守许可的前提下修改、分发和商用。分发时须保留版权、授权声明和 No Claude 条款。
+**未经著作权人事先书面授权，禁止商用。** [项目许可](LICENSE)允许出于非商业目的使用、修改和分发原创代码、文档及配置。销售、收费分发、集成到商业产品或服务，以及以获取商业利益为目的的内部使用均须另行取得授权。
 
-独立用户可自行选择工具。第三方依赖和旧版本已授予的权利不受影响。
+No Claude 条款不向 Anthropic、其关联方及条款列明的其他主体授权。独立用户在许可范围内可自行选择工具。分发时须保留版权声明和完整许可，衍生版本也须遵守上述两项限制。第三方依赖的许可及旧版本已授予的权利不受影响。
