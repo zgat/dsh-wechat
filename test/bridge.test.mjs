@@ -3521,3 +3521,37 @@ test('ten segments are accepted as one message', async () => {
     await env.cleanup()
   }
 })
+
+test('/session hides blank sessions the desktop app left behind', async () => {
+  const records = [
+    { header: { id: 'session-real', cwd: '/tmp', createdAt: 4_000 }, title: '真实对话' },
+    { header: { id: 'session-empty', cwd: '/tmp', createdAt: 3_000 } },
+    { header: { id: 'session-seed', cwd: '/tmp', createdAt: 2_000 } },
+  ]
+  const base = fakeSessionQuery(records)
+  const env = await setup({
+    harness: {
+      services: {
+        workspaceRegistry: {
+          list: () => [{ path: '/tmp', title: 'scratch', sessionIds: ['session-real', 'session-empty', 'session-seed'] }],
+        },
+        sessionQuery: {
+          ...base,
+          readSession: async (id) => ({
+            events: id === 'session-empty' ? [] : [{ type: 'user/message', data: { content: 'hi' } }],
+          }),
+        },
+      },
+    },
+  })
+  try {
+    await env.bridge.handleInbound(inboundMessage({ text: '/session', id: 1 }))
+    const list = await waitFor(() => env.client.sent.map((e) => e.text).find((t) => /下的对话/.test(t)))
+    assert.match(list, /1\. 真实对话/)
+    assert.ok(!list.includes('590538c6') && !list.includes('session-empty'), 'the blank session is hidden')
+    assert.match(list, /session-seed|未命名对话/) // an untitled session with content stays visible
+    assert.match(list, /已隐藏 1 个空白会话/)
+  } finally {
+    await env.cleanup()
+  }
+})

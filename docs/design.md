@@ -209,6 +209,12 @@ DSH Agent 循环（会话日志、工具、审批、模型路由都由 DSH 负�
 
 绑定表里可能留着**宿主已经不认识的 session id**（DSH 升级或重启后）。旧代码把 `sessions.get(id)`（此时是 `undefined`）直接传给 `current()`，DSH 内部 `stateOf(undefined)` 抛 `Cannot read properties of undefined (reading 'header')`，于是 `/workspace`、`/status` 整条命令失败。现在两个查询都走 `#safeLookup()`：拿不到会话就返回 `null`，服务抛错也只降级为未知，并在 debug 日志里留 4 行栈；命令错误回执也会附上第一帧 `<at …>` 便于定位。
 
+## 空白会话（未命名对话的来源）
+
+DSH 桌面端「新建对话」时会**先建一条 session 记录**（`createInWorkspace` → `sessions.create`，日志里只有一行 `session` 头，`blank: true`），DSH 界面在下一次新建时会复用这条空白会话；但若新建后一直没发消息（或改用了别的 agent preset），它就一直躺在工作区注册表里。它没有标题事件，所以看起来是「未命名对话 · <id>」。DSH 自己的侧边栏**不显示**空白会话（`session.blank && id !== current` 才隐藏），而 `/session` 之前把工作区里所有 session 都列了出来。
+
+现在 `listSessions()` 对**无标题**的候选调用 `sessionQuery.readSession(id)`，`events.length === 0` 即空白 → 隐藏并在末尾注明「已隐藏 N 个空白会话」；读不出来的一律保留（读失败不等于空）。候选先取 40 条再过滤，避免空壳把真实对话挤出前 20。
+
 ## 回执（/session 切换后的最近 N 段）
 
 `applyContextChoice()` 把目标会话最近 N 段（一段 = 一问一答）回执到微信：
